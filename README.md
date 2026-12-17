@@ -1,5 +1,23 @@
 # Crypt of Kingmaker Brandon — CS 210 Final Project
 
+## Problem statement
+
+Interactive software has to track a world that changes constantly and answer questions instantly: what is the shortest route, what runs next, what is in stock, how do I undo that, what am I allowed to do now, and what ranks highest. Navigation apps, operating systems, hospitals, stores, browsers and universities solve these real-world problems every day, and with plain arrays and linear scans the answers get slow and the code gets tangled.
+
+This project solves that family of problems with the right CS 210 data structure for each one, using a dungeon-crawler game as a complete, testable world where every one of them shows up:
+
+| In the game | Real-world problem it models | Structure |
+|---|---|---|
+| Shortest route between rooms | GPS and navigation routing | Graph + BFS (queue) |
+| Who acts next in combat | Task scheduling: CPU scheduler, ER triage | Max-heap (priority queue) |
+| Item counts by name | Warehouse / store inventory look-up | Hash table |
+| Retreat to the last room | Undo / back button | Stack |
+| Skill tree prerequisites | Course prerequisites, dependency trees | Tree |
+| Loot ranked by value | Ranked reports such as top sellers | Binary search tree |
+| Room contents that change | Dynamic lists that grow and shrink | Linked list |
+
+## The game
+
 A dungeon crawler in C++17 starring **PRIMO**, a young adventurer who wakes up in a prison cell beneath an old castle. To escape, PRIMO explores 11 rooms, fights monsters, levels up, learns skills, finds the iron key, gets past **Samuel the Kingsguard** and **France, the Prince of Darkness**, and defeats the short, bearded and cursed Lich King, **Brandon the King**, before walking out through the Dungeon Gate.
 
 The game comes in two versions that share the same data structures and game data (`crypt_core.h`):
