@@ -1,0 +1,691 @@
+=================================================
+         CRYPT OF KINGMAKER BRANDON
+=================================================
+You are PRIMO. You wake up on a cold stone floor.
+Somewhere above you, BRANDON THE KING, the cursed Lich
+King, laughs. His kingsguard SAMUEL and FRANCE, the
+Prince of Darkness, guard the way.
+The only way out is through Brandon's throne.
+New here? Type 'guide' to learn how to play, or 'help'
+for the list of commands.
+
+== Prison Cell ==
+Damp stone walls and a rusted-open cell door. You don't remember how you got here.
+Exits:  north (???)
+Items:  potion
+
+[Prison Cell | HP 40/40 | MP 10/10] > help
+
+Exploring:
+  look (l)             describe the room
+  go <dir> / n s e w u d   move through a door
+  back                 retreat to the previous room (stack)
+  map                  rooms you've found and how far away they are (BFS)
+  path <room>          shortest route to a room you've visited (BFS)
+Items:
+  take <item> / take all   pick things up
+  inv (i)              inventory (hash table)
+  use <item>           drink a potion/ether, equip a weapon
+  loot                 everything you've found, most valuable first (BST)
+Character:
+  fight                start combat (max-heap turn order)
+  skills               show the skill tree (tree)
+  learn <skill>        spend a skill point
+  stats                your character sheet
+  log                  adventure log (linked list)
+  guide                how to play, step by step
+  quit
+
+[Prison Cell | HP 40/40 | MP 10/10] > look
+
+== Prison Cell ==
+Damp stone walls and a rusted-open cell door. You don't remember how you got here.
+Exits:  north (???)
+Items:  potion
+
+[Prison Cell | HP 40/40 | MP 10/10] > take all
+You pick up the potion (worth 10g).
+
+[Prison Cell | HP 40/40 | MP 10/10] > skills
+
+Skill points: 1
+Adventurer [LEARNED]
+|-- Power Strike [can learn]  12 dmg, 3 MP
+|   `-- Cleave [locked]  10 dmg, 6 MP, hits ALL enemies
+|-- Fireball [can learn]  15 dmg, 5 MP
+|   `-- Meteor [locked]  28 dmg, 10 MP
+`-- Backstab [can learn]  10 dmg, 2 MP
+    `-- Shadowstep [locked]  18 dmg, 4 MP
+Learn one with: learn <skill name>
+
+[Prison Cell | HP 40/40 | MP 10/10] > learn fireball
+You learned Fireball! Hurl a ball of fire.
+
+[Prison Cell | HP 40/40 | MP 10/10] > n
+
+== Guard Hall ==
+Overturned tables and a dying torch. Something is snacking on a guard's lunch.
+Exits:  south (Prison Cell)  east (???)  west (???)  north (???)
+ENEMIES:  Goblin (18 HP, speed 7)
+'fight' or 'back' to retreat.
+
+[Guard Hall | HP 40/40 | MP 10/10] > map
+
+Dungeon graph: 11 rooms, 11 doors.
+Rooms you've found (steps away, by BFS):
+  0  Guard Hall  <- you are here
+  1  Prison Cell
+  ...and 9 room(s) you haven't found yet.
+
+[Guard Hall | HP 40/40 | MP 10/10] > fight
+
+======== COMBAT ========
+
+  /\                  /\
+  \ `.    .----.    .' /
+   `. `. / o  o \ .' .'
+     `-.|   ^^   |.-'
+        | \VVVV/ |         /
+        '-.____.-'        /
+       __/|    |\________/
+      /   |____|
+          /    \
+         ^^    ^^
+  Goblin   HP 18/18   ATK 4   SPD 7
+
+--- Round 1 --- Turn order (fastest first): Goblin [7] -> You [5]
+The Goblin attacks you for 4 damage.
+  You: 36/40 HP, 10/10 MP
+  1) Goblin 18/18 HP
+combat> skill fireball
+You use Fireball!
+  Goblin takes 19 damage. It falls!
+
+======== VICTORY ========
+The Goblin dropped: goblin-tooth
+You gain 10 XP.
+Type 'take all' to grab the loot.
+
+[Guard Hall | HP 36/40 | MP 5/10] > take all
+You pick up the goblin-tooth (worth 8g).
+
+[Guard Hall | HP 36/40 | MP 5/10] > e
+
+== Armory ==
+Racks of broken weapons line the walls. A few things still look usable.
+Exits:  west (Guard Hall)
+Items:  rusty-sword  potion
+
+[Armory | HP 36/40 | MP 6/10] > take all
+You pick up the rusty-sword (worth 20g).
+You equip the rusty-sword. Attack is now 8.
+You pick up the potion (worth 10g).
+
+[Armory | HP 36/40 | MP 6/10] > inv
+Weapon: rusty-sword (+3)
+Bag:
+  1x goblin-tooth  Gross. Somebody collects these.
+  2x potion        Restores 25 HP.
+  1x rusty-sword   +3 attack. Better than fists.
+(hash table: 3 keys in 11 buckets)
+
+[Armory | HP 36/40 | MP 6/10] > w
+
+== Guard Hall ==
+Overturned tables and a dying torch. Something is snacking on a guard's lunch.
+Exits:  south (Prison Cell)  east (Armory)  west (???)  north (???)
+
+[Guard Hall | HP 36/40 | MP 7/10] > w
+
+== Crypt ==
+Rows of stone coffins. One is open... and empty. Stairs lead down.
+Exits:  east (Guard Hall)  down (???)
+Items:  ether
+ENEMIES:  Skeleton (24 HP, speed 4)
+'fight' or 'back' to retreat.
+
+[Crypt | HP 36/40 | MP 8/10] > fight
+
+======== COMBAT ========
+
+          .----.
+         / O  O \
+         \  /\  /
+          |''''|            /
+       .--'----'--.        /
+      /  ========  \______/
+     |   ========   |
+         ========
+          ||  ||
+         _||  ||_
+  Skeleton   HP 24/24   ATK 5   SPD 4
+
+--- Round 1 --- Turn order (fastest first): Skeleton [6] -> You [5]
+The Skeleton attacks you for 5 damage.
+  You: 31/40 HP, 8/10 MP
+  1) Skeleton 24/24 HP
+combat> attack
+You hit the Skeleton with your rusty-sword for 10 damage.
+
+--- Round 2 --- Turn order (fastest first): You [8] -> Skeleton [7]
+  You: 31/40 HP, 8/10 MP
+  1) Skeleton 14/24 HP
+combat> attack
+You hit the Skeleton with your rusty-sword for 10 damage.
+The Skeleton attacks you for 6 damage.
+
+--- Round 3 --- Turn order (fastest first): You [5] -> Skeleton [4]
+  You: 25/40 HP, 8/10 MP
+  1) Skeleton 4/24 HP
+combat> attack
+You hit the Skeleton with your rusty-sword for 9 damage. It falls!
+
+======== VICTORY ========
+The Skeleton dropped: bone-charm
+You gain 14 XP.
+*** LEVEL UP! You are now level 2. +10 max HP, +3 max MP, +2 attack, +1 speed, +1 skill point. Fully healed. ***
+Type 'take all' to grab the loot.
+
+[Crypt | HP 50/50 | MP 13/13] > take all
+You pick up the ether (worth 15g).
+You pick up the bone-charm (worth 35g).
+
+[Crypt | HP 50/50 | MP 13/13] > stats
+
+PRIMO, level 2   XP 4/40
+HP 50/50   MP 13/13
+Attack 10 (base 7 + rusty-sword 3)   Speed 6
+Skill points: 1   Turns taken: 4
+
+[Crypt | HP 50/50 | MP 13/13] > d
+
+== Catacombs ==
+Bones stacked to the ceiling. Something rattles in the dark.
+Exits:  up (Crypt)  east (???)
+Items:  iron-key  gold-coins
+ENEMIES:  Goblin (18 HP, speed 7)  Skeleton (24 HP, speed 4)
+'fight' or 'back' to retreat.
+
+[Catacombs | HP 50/50 | MP 13/13] > fight
+
+======== COMBAT ========
+
+  /\                  /\
+  \ `.    .----.    .' /
+   `. `. / o  o \ .' .'
+     `-.|   ^^   |.-'
+        | \VVVV/ |         /
+        '-.____.-'        /
+       __/|    |\________/
+      /   |____|
+          /    \
+         ^^    ^^
+  Goblin   HP 18/18   ATK 4   SPD 7
+
+          .----.
+         / O  O \
+         \  /\  /
+          |''''|            /
+       .--'----'--.        /
+      /  ========  \______/
+     |   ========   |
+         ========
+          ||  ||
+         _||  ||_
+  Skeleton   HP 24/24   ATK 5   SPD 4
+
+--- Round 1 --- Turn order (fastest first): You [7] -> Goblin [7] -> Skeleton [4]
+  You: 50/50 HP, 13/13 MP
+  1) Goblin 18/18 HP
+  2) Skeleton 24/24 HP
+combat> attack
+You hit the Goblin with your rusty-sword for 13 damage.
+The Goblin attacks you for 4 damage.
+The Skeleton attacks you for 5 damage.
+
+--- Round 2 --- Turn order (fastest first): You [9] -> Goblin [7] -> Skeleton [6]
+  You: 41/50 HP, 13/13 MP
+  1) Goblin 5/18 HP
+  2) Skeleton 24/24 HP
+combat> attack
+You hit the Goblin with your rusty-sword for 10 damage. It falls!
+The Skeleton attacks you for 7 damage.
+
+--- Round 3 --- Turn order (fastest first): Skeleton [7] -> You [6]
+The Skeleton attacks you for 6 damage.
+  You: 28/50 HP, 13/13 MP
+  1) Skeleton 24/24 HP
+combat> attack
+You hit the Skeleton with your rusty-sword for 11 damage.
+
+--- Round 4 --- Turn order (fastest first): You [8] -> Skeleton [6]
+  You: 28/50 HP, 13/13 MP
+  1) Skeleton 13/24 HP
+combat> attack
+You hit the Skeleton with your rusty-sword for 10 damage.
+The Skeleton attacks you for 5 damage.
+
+--- Round 5 --- Turn order (fastest first): You [7] -> Skeleton [4]
+  You: 23/50 HP, 13/13 MP
+  1) Skeleton 3/24 HP
+combat> attack
+You hit the Skeleton with your rusty-sword for 11 damage. It falls!
+
+======== VICTORY ========
+The Goblin dropped: goblin-tooth
+The Skeleton dropped: bone-charm
+You gain 24 XP.
+Type 'take all' to grab the loot.
+
+[Catacombs | HP 23/50 | MP 13/13] > take all
+You pick up the iron-key (worth 5g).
+You pick up the gold-coins (worth 25g).
+You pick up the goblin-tooth (worth 8g).
+You pick up the bone-charm (worth 35g).
+
+[Catacombs | HP 23/50 | MP 13/13] > potion
+You drink the potion. +25 HP (48/50).
+
+[Catacombs | HP 48/50 | MP 13/13] > e
+
+== Treasure Vault ==
+Gold glitters everywhere. One of the chests has teeth. A crawlspace leads up.
+Exits:  west (Catacombs)  up (???)
+Items:  silver-sword  ruby
+ENEMIES:  Mimic (32 HP, speed 3)
+'fight' or 'back' to retreat.
+
+[Treasure Vault | HP 48/50 | MP 13/13] > fight
+
+======== COMBAT ========
+
+       ______________________
+      /    ___        ___   /|
+     /    ( @ )      ( @ ) / |
+    /_____________________/  |
+    \/\/\/\/\/\/\/\/\/\/\/   |
+    /\/\/\/\/\/\/\/\/\/\/\   |
+   |        [======]      |  /
+   |______________________| /
+  Mimic   HP 32/32   ATK 7   SPD 3
+
+--- Round 1 --- Turn order (fastest first): You [8] -> Mimic [4]
+  You: 48/50 HP, 13/13 MP
+  1) Mimic 32/32 HP
+combat> attack
+You hit the Mimic with your rusty-sword for 10 damage.
+The Mimic attacks you for 9 damage.
+
+--- Round 2 --- Turn order (fastest first): You [8] -> Mimic [3]
+  You: 39/50 HP, 13/13 MP
+  1) Mimic 22/32 HP
+combat> attack
+You hit the Mimic with your rusty-sword for 11 damage.
+The Mimic attacks you for 8 damage.
+
+--- Round 3 --- Turn order (fastest first): You [9] -> Mimic [6]
+  You: 31/50 HP, 13/13 MP
+  1) Mimic 11/32 HP
+combat> attack
+You hit the Mimic with your rusty-sword for 13 damage. It falls!
+
+======== VICTORY ========
+The Mimic dropped: gold-coins
+You gain 25 XP.
+*** LEVEL UP! You are now level 3. +10 max HP, +3 max MP, +2 attack, +1 speed, +1 skill point. Fully healed. ***
+Type 'take all' to grab the loot.
+
+[Treasure Vault | HP 60/60 | MP 16/16] > take all
+You pick up the silver-sword (worth 70g).
+You equip the silver-sword. Attack is now 16.
+You pick up the ruby (worth 90g).
+You pick up the gold-coins (worth 25g).
+
+[Treasure Vault | HP 60/60 | MP 16/16] > loot
+
+Loot ledger, most valuable first (BST reverse in-order):
+   1. ruby            90g
+   2. silver-sword    70g
+   3. bone-charm      35g
+   4. bone-charm      35g
+   5. gold-coins      25g
+   6. gold-coins      25g
+   7. rusty-sword     20g
+   8. ether           15g
+   9. potion          10g
+  10. potion          10g
+  11. goblin-tooth    8g
+  12. goblin-tooth    8g
+  13. iron-key        5g
+Total: 356g across 13 finds. (tree height 6)
+
+[Treasure Vault | HP 60/60 | MP 16/16] > skills
+
+Skill points: 2
+Adventurer [LEARNED]
+|-- Power Strike [can learn]  12 dmg, 3 MP
+|   `-- Cleave [locked]  10 dmg, 6 MP, hits ALL enemies
+|-- Fireball [LEARNED]  15 dmg, 5 MP
+|   `-- Meteor [can learn]  28 dmg, 10 MP
+`-- Backstab [can learn]  10 dmg, 2 MP
+    `-- Shadowstep [locked]  18 dmg, 4 MP
+Learn one with: learn <skill name>
+
+[Treasure Vault | HP 60/60 | MP 16/16] > learn meteor
+You learned Meteor! Call down a burning rock from above.
+
+[Treasure Vault | HP 60/60 | MP 16/16] > up
+
+== Barracks ==
+Bunk beds, the smell of old socks, and the king's own guard. A hatch leads down.
+Exits:  west (???)  down (Treasure Vault)  north (???, locked)
+Items:  potion
+ENEMIES:  Samuel the Kingsguard (40 HP, speed 2)  France the Prince of Darkness (30 HP, speed 6)
+'fight' or 'back' to retreat.
+
+[Barracks | HP 60/60 | MP 16/16] > fight
+
+======== COMBAT ========
+
+            .-------.
+           |=========|          /\
+           |  o   o  |          ||
+           |   ___   |          ||
+        ___ \_______/ ___       ||
+       /   \.-------./   \     _||_
+      | [] /         \ [] |---' ||
+      |   |     .     |   |     ||
+      |   |           |   |     ||
+       \__ \         / __/      ||
+           '-.______.-'         ||
+            |   ||   |
+            |___||___|
+           (____)(____)
+  Samuel the Kingsguard   HP 40/40   ATK 7   SPD 2
+
+          /\    .------.    /\
+         /  \  / ^    ^ \  /  \          /\
+        /    \|  @    @  |/    \        /  \
+       /      |    /\    |      \       |  |
+      /       |  \_vv_/  |       \      |  |
+     /    ____ \________/ ____    \     |  |
+    /    /    \  /\  /\  /    \    \    |  |
+   /____/      \/  \/  \/      \____\  _|__|_
+        |    PRINCE  OF       |         ||
+        |      DARKNESS       |         ||
+        |_____________________|
+           ||             ||
+          _||_           _||_
+  France the Prince of Darkness   HP 30/30   ATK 6   SPD 6
+
+--- Round 1 --- Turn order (fastest first): You [10] -> France the Prince of Darkness [6] -> Samuel the Kingsguard [5]
+  You: 60/60 HP, 16/16 MP
+  1) Samuel the Kingsguard 40/40 HP
+  2) France the Prince of Darkness 30/30 HP
+combat> attack
+You hit Samuel the Kingsguard with your silver-sword for 17 damage.
+France the Prince of Darkness attacks you for 6 damage.
+Samuel the Kingsguard attacks you for 8 damage.
+
+--- Round 2 --- Turn order (fastest first): You [10] -> France the Prince of Darkness [7] -> Samuel the Kingsguard [3]
+  You: 46/60 HP, 16/16 MP
+  1) Samuel the Kingsguard 23/40 HP
+  2) France the Prince of Darkness 30/30 HP
+combat> attack
+You hit Samuel the Kingsguard with your silver-sword for 16 damage.
+France the Prince of Darkness swings his SHADOW BLADE for 12 damage!
+Samuel the Kingsguard attacks you for 7 damage.
+
+--- Round 3 --- Turn order (fastest first): You [9] -> France the Prince of Darkness [7] -> Samuel the Kingsguard [3]
+  You: 27/60 HP, 16/16 MP
+  1) Samuel the Kingsguard 7/40 HP
+  2) France the Prince of Darkness 30/30 HP
+combat> attack
+You hit Samuel the Kingsguard with your silver-sword for 16 damage. It falls!
+France the Prince of Darkness attacks you for 7 damage.
+
+--- Round 4 --- Turn order (fastest first): You [10] -> France the Prince of Darkness [7]
+  You: 20/60 HP, 16/16 MP
+  1) France the Prince of Darkness 30/30 HP
+combat> potion
+You drink the potion. +25 HP (45/60).
+France the Prince of Darkness attacks you for 6 damage.
+
+--- Round 5 --- Turn order (fastest first): You [9] -> France the Prince of Darkness [8]
+  You: 39/60 HP, 16/16 MP
+  1) France the Prince of Darkness 30/30 HP
+combat> attack
+You hit France the Prince of Darkness with your silver-sword for 18 damage.
+France the Prince of Darkness attacks you for 7 damage.
+
+--- Round 6 --- Turn order (fastest first): You [7] -> France the Prince of Darkness [6]
+  You: 32/60 HP, 16/16 MP
+  1) France the Prince of Darkness 12/30 HP
+combat> attack
+You hit France the Prince of Darkness with your silver-sword for 18 damage. It falls!
+
+======== VICTORY ========
+Samuel the Kingsguard dropped: potion
+France the Prince of Darkness dropped: shadow-gem
+You gain 54 XP.
+*** LEVEL UP! You are now level 4. +10 max HP, +3 max MP, +2 attack, +1 speed, +1 skill point. Fully healed. ***
+Type 'take all' to grab the loot.
+
+[Barracks | HP 70/70 | MP 19/19] > take all
+You pick up the potion (worth 10g).
+You pick up the potion (worth 10g).
+You pick up the shadow-gem (worth 60g).
+
+[Barracks | HP 70/70 | MP 19/19] > path armory
+Shortest path to the Armory (3 steps):
+  west -> Forbidden Library, south -> Guard Hall, east -> Armory
+
+[Barracks | HP 70/70 | MP 19/19] > w
+
+== Forbidden Library ==
+Dusty books whisper your name. A blue glow comes from the north.
+Exits:  south (Guard Hall)  north (???)  east (Barracks)
+Items:  potion
+
+[Forbidden Library | HP 70/70 | MP 19/19] > take all
+You pick up the potion (worth 10g).
+
+[Forbidden Library | HP 70/70 | MP 19/19] > n
+
+== Moonlit Shrine ==
+A pool of glowing water. Just standing here makes you feel stronger.
+Exits:  south (Forbidden Library)
+Items:  ether
+The shrine's light washes over you. HP and MP fully restored!
+
+[Moonlit Shrine | HP 70/70 | MP 19/19] > take all
+You pick up the ether (worth 15g).
+
+[Moonlit Shrine | HP 70/70 | MP 19/19] > back
+You retrace your steps...
+
+== Forbidden Library ==
+Dusty books whisper your name. A blue glow comes from the north.
+Exits:  south (Guard Hall)  north (Moonlit Shrine)  east (Barracks)
+
+[Forbidden Library | HP 70/70 | MP 19/19] > back
+You retrace your steps...
+
+== Barracks ==
+Bunk beds, the smell of old socks, and the king's own guard. A hatch leads down.
+Exits:  west (Forbidden Library)  down (Treasure Vault)  north (???, locked)
+
+[Barracks | HP 70/70 | MP 19/19] > n
+You turn the iron key. The great door grinds open...
+
+== Throne Room ==
+A throne made of bones. Cold green fire. Something ancient is waiting for you.
+Exits:  south (Barracks)  north (???)
+ENEMIES:  Brandon the King (120 HP, speed 4)
+'fight' or 'back' to retreat.
+
+[Throne Room | HP 70/70 | MP 19/19] > fight
+
+======== COMBAT ========
+
+            _  /\  _  /\  _
+           | \/  \/ \/  \/ |          ___
+           |_______________|         (_@_)
+          /   .--.   .--.   \          |
+         |   ( @@ ) ( @@ )   |         |
+         |  _,-'"""""""'-,_  |         |
+          \( ''''''''''''' )/          |
+       .---\ '''''''''''' /---.        |
+      /     '.  '''''''  .'    \_______|
+     |    .-''-.._____..-''-.   |      |
+      \  |          *        | /       |
+       '-'\                 /'-'       |
+           '-._____________.-'         |
+              |____||____|
+  Brandon the King   HP 120/120   ATK 10   SPD 4   *** BOSS ***
+
+--- Round 1 --- Turn order (fastest first): You [9] -> Brandon the King [4]
+  You: 70/70 HP, 19/19 MP
+  1) Brandon the King 120/120 HP
+combat> skill meteor
+You use Meteor!
+  Brandon the King takes 37 damage.
+Brandon the King does a ROYAL BELLY SLAM for 17 damage!
+
+--- Round 2 --- Turn order (fastest first): You [11] -> Brandon the King [7]
+  You: 53/70 HP, 9/19 MP
+  1) Brandon the King 83/120 HP
+combat> attack
+You hit Brandon the King with your silver-sword for 20 damage.
+Brandon the King attacks you for 11 damage.
+
+--- Round 3 --- Turn order (fastest first): You [10] -> Brandon the King [7]
+  You: 42/70 HP, 9/19 MP
+  1) Brandon the King 63/120 HP
+combat> attack
+You hit Brandon the King with your silver-sword for 19 damage.
+Brandon the King attacks you for 11 damage.
+
+--- Round 4 --- Turn order (fastest first): You [9] -> Brandon the King [7]
+  You: 31/70 HP, 9/19 MP
+  1) Brandon the King 44/120 HP
+combat> attack
+You hit Brandon the King with your silver-sword for 20 damage.
+Brandon the King does a ROYAL BELLY SLAM for 18 damage!
+
+--- Round 5 --- Turn order (fastest first): You [11] -> Brandon the King [7]
+  You: 13/70 HP, 9/19 MP
+  1) Brandon the King 24/120 HP
+combat> potion
+You drink the potion. +25 HP (38/70).
+Brandon the King attacks you for 10 damage.
+
+--- Round 6 --- Turn order (fastest first): You [8] -> Brandon the King [5]
+  You: 28/70 HP, 9/19 MP
+  1) Brandon the King 24/120 HP
+combat> attack
+You hit Brandon the King with your silver-sword for 21 damage.
+Brandon the King attacks you for 12 damage.
+
+--- Round 7 --- Turn order (fastest first): You [9] -> Brandon the King [6]
+  You: 16/70 HP, 9/19 MP
+  1) Brandon the King 3/120 HP
+combat> potion
+You drink the potion. +25 HP (41/70).
+Brandon the King attacks you for 11 damage.
+
+--- Round 8 --- Turn order (fastest first): You [8] -> Brandon the King [7]
+  You: 30/70 HP, 9/19 MP
+  1) Brandon the King 3/120 HP
+combat> attack
+You hit Brandon the King with your silver-sword for 20 damage. It falls!
+
+======== VICTORY ========
+Brandon the King dropped: crown
+Type 'take all' to grab the loot.
+
+[Throne Room | HP 30/70 | MP 9/19] > take all
+You pick up the crown (worth 200g).
+
+[Throne Room | HP 30/70 | MP 9/19] > loot
+
+Loot ledger, most valuable first (BST reverse in-order):
+   1. crown           200g
+   2. ruby            90g
+   3. silver-sword    70g
+   4. shadow-gem      60g
+   5. bone-charm      35g
+   6. bone-charm      35g
+   7. gold-coins      25g
+   8. gold-coins      25g
+   9. rusty-sword     20g
+  10. ether           15g
+  11. ether           15g
+  12. potion          10g
+  13. potion          10g
+  14. potion          10g
+  15. potion          10g
+  16. potion          10g
+  17. goblin-tooth    8g
+  18. goblin-tooth    8g
+  19. iron-key        5g
+Total: 661g across 19 finds. (tree height 7)
+
+[Throne Room | HP 30/70 | MP 9/19] > log
+
+Adventure log:
+  [turn 0] PRIMO woke up in the Prison Cell
+  [turn 0] Picked up potion
+  [turn 0] Learned Fireball
+  [turn 1] Discovered the Guard Hall
+  [turn 1] Defeated the Goblin
+  [turn 1] Picked up goblin-tooth
+  [turn 2] Discovered the Armory
+  [turn 2] Picked up rusty-sword
+  [turn 2] Picked up potion
+  [turn 4] Discovered the Crypt
+  [turn 4] Defeated the Skeleton
+  [turn 4] Reached level 2
+  [turn 4] Picked up ether
+  [turn 4] Picked up bone-charm
+  [turn 5] Discovered the Catacombs
+  [turn 5] Defeated the Goblin
+  [turn 5] Defeated the Skeleton
+  [turn 5] Picked up iron-key
+  [turn 5] Picked up gold-coins
+  [turn 5] Picked up goblin-tooth
+  [turn 5] Picked up bone-charm
+  [turn 6] Discovered the Treasure Vault
+  [turn 6] Defeated the Mimic
+  [turn 6] Reached level 3
+  [turn 6] Picked up silver-sword
+  [turn 6] Picked up ruby
+  [turn 6] Picked up gold-coins
+  [turn 6] Learned Meteor
+  [turn 7] Discovered the Barracks
+  [turn 7] Defeated Samuel the Kingsguard
+  [turn 7] Defeated France the Prince of Darkness
+  [turn 7] Reached level 4
+  [turn 7] Picked up potion
+  [turn 7] Picked up potion
+  [turn 7] Picked up shadow-gem
+  [turn 8] Discovered the Forbidden Library
+  [turn 8] Picked up potion
+  [turn 9] Discovered the Moonlit Shrine
+  [turn 9] Blessed by the shrine
+  [turn 9] Picked up ether
+  [turn 11] Unlocked the Throne Room
+  [turn 12] Discovered the Throne Room
+  [turn 12] Defeated Brandon the King
+  [turn 12] Picked up crown
+
+[Throne Room | HP 30/70 | MP 9/19] > n
+
+*************************************************
+*   PRIMO pushes open the gate and steps into   *
+*   the moonlight. Brandon the King is beaten   *
+*   and the crypt is behind you!  ~ YOU WIN ~   *
+*************************************************
+
+Final level: 4   Turns: 13   Rooms explored: 11/11
+Loot value: 661g   Best find: crown (200g)
